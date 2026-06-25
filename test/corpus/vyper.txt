@@ -150,3 +150,52 @@ enum Roles:
       (ERROR
         (identifier))
       (identifier))))
+
+================================================================================
+Vyper typed for loop variables
+================================================================================
+
+@external
+def sum(values: DynArray[uint256, 4]) -> uint256:
+    total: uint256 = 0
+    for value: uint256 in values:
+        total += value
+    return total
+
+--------------------------------------------------------------------------------
+
+(module
+  (decorated_definition
+    (decorator
+      (identifier))
+    definition: (function_definition
+      name: (identifier)
+      parameters: (parameters
+        (typed_parameter
+          (identifier)
+          type: (type
+            (subscript
+              value: (identifier)
+              subscript: (identifier)
+              subscript: (integer)))))
+      return_type: (type
+        (identifier))
+      body: (block
+        (expression_statement
+          (assignment
+            left: (identifier)
+            type: (type
+              (identifier))
+            right: (integer)))
+        (for_statement
+          left: (typed_for_parameter
+            (identifier)
+            type: (identifier))
+          right: (identifier)
+          body: (block
+            (expression_statement
+              (augmented_assignment
+                left: (identifier)
+                right: (identifier)))))
+        (return_statement
+          (identifier))))))

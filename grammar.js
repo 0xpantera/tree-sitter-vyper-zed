@@ -234,7 +234,7 @@ module.exports = grammar({
     for_statement: $ => seq(
       optional('async'),
       'for',
-      field('left', $._left_hand_side),
+      field('left', choice($._left_hand_side, $.typed_for_parameter)),
       'in',
       field('right', $._expressions),
       ':',
@@ -695,6 +695,18 @@ module.exports = grammar({
       ':',
       field('type', $.type)
     )),
+
+    typed_for_parameter: $ => seq(
+      $.identifier,
+      ':',
+      field('type', $._simple_type)
+    ),
+
+    _simple_type: $ => choice(
+      $.identifier,
+      $.attribute,
+      $.subscript
+    ),
 
     type: $ => $.expression,
 

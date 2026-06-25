@@ -1250,6 +1250,10 @@
           {
             "type": "pattern_list",
             "named": true
+          },
+          {
+            "type": "typed_for_parameter",
+            "named": true
           }
         ]
       },
@@ -2247,6 +2251,40 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "typed_for_parameter",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "attribute",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "subscript",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
